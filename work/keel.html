@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>keel · Diyanshu Goli</title>
+<meta name="description" content="An embedded key-value storage engine in C: an on-disk B+tree, a CLOCK buffer pool and a write-ahead log, built so that a power cut at any moment leaves the data correct.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+<script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}if(t==="dark")document.documentElement.setAttribute("data-theme","dark");document.addEventListener("DOMContentLoaded",function(){var b=document.getElementById("theme-switch");if(!b)return;var set=function(d){if(d)document.documentElement.setAttribute("data-theme","dark");else document.documentElement.removeAttribute("data-theme");b.setAttribute("aria-pressed",d?"true":"false");b.querySelector(".lbl").textContent=d?"Light":"Dark";try{localStorage.setItem("theme",d?"dark":"light")}catch(e){}};set(document.documentElement.getAttribute("data-theme")==="dark");b.addEventListener("click",function(){set(document.documentElement.getAttribute("data-theme")!=="dark")})})})();</script>
+</head>
+<body>
+<div class="columns" aria-hidden="true"><div><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+<div class="wrap">
+<header class="top"><a class="home-link" href="../">Diyanshu Goli</a><nav aria-label="Main"><a href="../#work" aria-current="page">Work</a><a href="../#research">Research</a><a href="../resume.pdf">Résumé</a><a href="../#contact">Contact</a><button type="button" class="theme-switch" id="theme-switch" aria-pressed="false" aria-label="Dark mode"><span class="track"><span class="knob"></span></span><span class="lbl">Dark</span></button></nav></header>
+
+<main>
+  <div class="row"><div class="wide">
+    <p class="cs-no">001 &middot; Selected work</p>
+    <h1 class="cs-title">keel</h1>
+    <p class="cs-lede">An embedded key-value storage engine in C: an on-disk B+tree, a CLOCK buffer pool and a write-ahead log, built so that a power cut at any moment leaves the data correct.</p>
+    <div class="strip"><span class="mono caps">C</span><span class="mono caps">POSIX</span><span class="mono caps">~1,200 lines</span><span class="mono caps">single-threaded</span><span class="mono caps">ASan · UBSan · Valgrind in CI</span><a class="mono" href="https://github.com/Diyanshu009/keel">github.com/Diyanshu009/keel</a></div>
+  </div></div>
+
+  <div class="row cs-sec"><div class="lab">Problem</div><div class="main prose"><h2>The problem</h2><p>A storage engine has to survive a crash at any point: in the middle of a write, in the middle of a commit, or in the middle of recovering from the last crash. Disks don&#x27;t make this easy. A write that hasn&#x27;t been synced can be lost, and a write that is cut off can land half old and half new, torn at 512-byte sectors.</p><p>The hard part isn&#x27;t writing the recovery code. It&#x27;s knowing whether it works, because the failures that matter are rare and depend on timing.</p></div></div>
+
+  <div class="row cs-sec"><div class="lab">Architecture</div><div class="main"><h2>Architecture</h2>
+    <figure class="figure"><svg viewBox="0 0 560 456" role="img" aria-label="keel: a B+tree over a CLOCK buffer pool and a write-ahead log, both writing through one file-system layer that the crash simulator replaces in tests" font-family="var(--body)"><defs><marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs><rect x="24" y="16" width="300" height="56" fill="none" stroke="var(--ink)" stroke-width="1"/><text x="38" y="40" font-size="15" font-weight="600" fill="var(--ink)">API</text><text x="38" y="59" font-size="12" font-family="var(--mono)" fill="var(--ink-2)">put · get · transactions</text><line x1="80" y1="72" x2="80" y2="98" stroke="var(--ink)" stroke-width="1" marker-end="url(#ar1)"/><rect x="24" y="100" width="300" height="56" fill="none" stroke="var(--ink)" stroke-width="1"/><text x="38" y="124" font-size="15" font-weight="600" fill="var(--ink)">B+tree</text><text x="38" y="143" font-size="12" font-family="var(--mono)" fill="var(--ink-2)">4 KiB pages · append-aware split</text><line x1="80" y1="156" x2="80" y2="182" stroke="var(--ink)" stroke-width="1" marker-end="url(#ar1)"/><rect x="24" y="184" width="300" height="56" fill="none" stroke="var(--ink)" stroke-width="1"/><text x="38" y="208" font-size="15" font-weight="600" fill="var(--ink)">Buffer pool</text><text x="38" y="227" font-size="12" font-family="var(--mono)" fill="var(--ink-2)">CLOCK eviction · pinned pages</text><rect x="352" y="184" width="184" height="56" fill="none" stroke="var(--ink)" stroke-width="1"/><text x="366" y="208" font-size="15" font-weight="600" fill="var(--ink)">Write-ahead log</text><text x="366" y="227" font-size="12" font-family="var(--mono)" fill="var(--ink-2)">CRC-32 per record</text><line x1="324" y1="128" x2="420" y2="182" stroke="var(--ink)" stroke-width="1" marker-end="url(#ar1)"/><line x1="80" y1="240" x2="80" y2="290" stroke="var(--ink)" stroke-width="1" marker-end="url(#ar1)"/><line x1="444" y1="240" x2="444" y2="290" stroke="var(--ink)" stroke-width="1" marker-end="url(#ar1)"/><rect x="24" y="292" width="512" height="56" fill="none" stroke="var(--ink)" stroke-width="1"/><text x="38" y="316" font-size="15" font-weight="600" fill="var(--ink)">File-system layer</text><text x="38" y="335" font-size="12" font-family="var(--mono)" fill="var(--ink-2)">pluggable: real POSIX files or the simulator</text><line x1="80" y1="348" x2="80" y2="374" stroke="var(--ink)" stroke-width="1" marker-end="url(#ar1)"/><rect x="24" y="376" width="240" height="56" fill="none" stroke="var(--ink)" stroke-width="1"/><text x="38" y="400" font-size="15" font-weight="600" fill="var(--ink)">Disk</text><text x="38" y="419" font-size="12" font-family="var(--mono)" fill="var(--ink-2)">data file + log file</text><rect x="296" y="376" width="240" height="56" fill="none" stroke="var(--ink)" stroke-width="1" stroke-dasharray="4 4"/><text x="310" y="400" font-size="15" font-weight="600" fill="var(--ink)">Crash simulator</text><text x="310" y="419" font-size="12" font-family="var(--mono)" fill="var(--ink-2)">tests only: cuts power</text><text x="440" y="150" text-anchor="middle" font-size="12" font-family="var(--mono)" fill="var(--ink-2)">log first</text></svg></figure></div>
+    <div class="note">The file-system layer is the seam: in tests, the crash simulator replaces it.</div></div>
+
+  <div class="row cs-sec"><div class="lab">Decisions</div><div class="main"><h2>Decisions</h2><ol class="decisions"><li><span><b>No-steal, no-force, redo-only recovery.</b> Uncommitted pages never reach the data file, so recovery never has to undo anything. Commits write the log, not the data pages, and recovery replays page images of committed transactions.</span></li><li><span><b>A CRC-32 on every log record; recovery stops at the first bad one.</b> A torn or half-written tail of the log is treated as the end of the log rather than as data.</span></li><li><span><b>Recovery that is safe to run twice.</b> Replaying page images gives the same result however many times it runs, so a second crash during recovery is harmless. The tests check exactly that.</span></li><li><span><b>A pluggable file-system layer.</b> Every read, write and sync goes through one interface, so the crash simulator can stand in for the disk without touching engine code.</span></li><li><span><b>An append-aware node split.</b> Sequential inserts fill pages instead of leaving each split half empty.</span></li></ol></div></div>
+
+  <div class="row cs-sec"><div class="lab">Results</div><div class="main"><h2>Results</h2><div class="tbl-wrap"><table>
+    <thead><tr><th scope="col">Measure</th><th scope="col">Value</th><th scope="col">Note</th></tr></thead><tbody><tr><td>Seeded crash tests per build</td><td class="num">400</td><td class="mono">half crash again during recovery</td></tr><tr><td>Injected protocol bugs used to test the tests</td><td class="num">3</td><td class="mono">each must be caught</td></tr><tr><td>Rarest bug detected, uniform crash points</td><td class="num">7 / 400</td><td class="mono">baseline</td></tr><tr><td>Same bug, a third of crashes steered to checkpoints</td><td class="num">24 / 400</td><td class="mono"></td></tr><tr><td>Write amplification, sequential inserts</td><td class="num">116x → 3.6x</td><td class="mono">1,000-key transactions + append-aware split</td></tr><tr><td>Write amplification, random keys</td><td class="num">113x → 64x</td><td class="mono">smaller gain; stated, not hidden</td></tr></tbody></table></div></div>
+    <div class="note">Each crash test cuts power at a random I/O call and keeps a random subset of unsynced writes. Seeds make every failure replayable.</div></div>
+  <div class="row cs-sec"><div class="lab">Limits</div><div class="main"><h2>What it doesn't do</h2><ul class="limits"><li>Single-threaded.</li><li>8-byte integer keys; values up to 55 bytes.</li><li>No free list: deleted space isn&#x27;t reused.</li><li>Random-key write amplification is still high (64x).</li></ul></div>
+    <div class="note">Stated so you don't have to find them.</div></div>
+
+  <div class="row cs-sec"><div class="wide"><div class="next-prev"><a href="../#work"><span class="mono">&larr; Index</span>All work</a><a href="wake.html" style="text-align:right"><span class="mono">002 &rarr;</span>wake</a></div></div></div>
+</main>
+<footer id="contact">
+  <div class="row">
+    <div class="lab">Contact</div>
+    <div class="main">
+      <div class="contact">
+        <span>diyanshu0802@gmail.com</span>
+        <a href="https://github.com/Diyanshu009">GitHub</a>
+        <a href="https://linkedin.com/in/diyanshu-goli">LinkedIn</a>
+        <a href="../resume.pdf">R&eacute;sum&eacute; (PDF)</a>
+      </div>
+    </div>
+    <div class="note">Arlington, Texas</div>
+  </div>
+  <div class="row colophon">
+    <div class="lab">Colophon</div>
+    <div class="main mono">Written by hand in HTML and CSS. Set in Inter Tight, Inter and IBM Plex Mono. No tracking. Updated December 2026.</div>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>wake-service · Diyanshu Goli</title>
+<meta name="description" content="wake wrapped in a small HTTP API, built on Python&#x27;s standard library and deployed on Google Cloud Run.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+<script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}if(t==="dark")document.documentElement.setAttribute("data-theme","dark");document.addEventListener("DOMContentLoaded",function(){var b=document.getElementById("theme-switch");if(!b)return;var set=function(d){if(d)document.documentElement.setAttribute("data-theme","dark");else document.documentElement.removeAttribute("data-theme");b.setAttribute("aria-pressed",d?"true":"false");b.querySelector(".lbl").textContent=d?"Light":"Dark";try{localStorage.setItem("theme",d?"dark":"light")}catch(e){}};set(document.documentElement.getAttribute("data-theme")==="dark");b.addEventListener("click",function(){set(document.documentElement.getAttribute("data-theme")!=="dark")})})})();</script>
+</head>
+<body>
+<div class="columns" aria-hidden="true"><div><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+<div class="wrap">
+<header class="top"><a class="home-link" href="../">Diyanshu Goli</a><nav aria-label="Main"><a href="../#work" aria-current="page">Work</a><a href="../#research">Research</a><a href="../resume.pdf">Résumé</a><a href="../#contact">Contact</a><button type="button" class="theme-switch" id="theme-switch" aria-pressed="false" aria-label="Dark mode"><span class="track"><span class="knob"></span></span><span class="lbl">Dark</span></button></nav></header>
+
+<main>
+  <div class="row"><div class="wide">
+    <p class="cs-no">003 &middot; Selected work</p>
+    <h1 class="cs-title">wake-service</h1>
+    <p class="cs-lede">wake wrapped in a small HTTP API, built on Python&#x27;s standard library and deployed on Google Cloud Run.</p>
+    <div class="strip"><span class="mono caps">Python</span><span class="mono caps">Docker</span><span class="mono caps">Google Cloud Run</span><span class="mono caps">GitHub Actions</span><a class="mono" href="https://github.com/Diyanshu009/wake-service">github.com/Diyanshu009/wake-service</a></div>
+  </div></div>
+
+  <div class="row cs-sec"><div class="lab">Problem</div><div class="main prose"><h2>The problem</h2><p>A tool is only useful if it fits into a team&#x27;s pipeline. wake-service lets a CI job ask, over HTTP, which tests a pair of commits needs, without installing anything.</p><p>Because it fetches and analyses other people&#x27;s repositories, the input has to be treated as untrusted.</p></div></div>
+
+  <div class="row cs-sec"><div class="lab">Architecture</div><div class="main"><h2>Architecture</h2>
+    <figure class="figure"><svg viewBox="0 0 480 532" role="img" aria-label="wake-service request path" font-family="var(--body)"><defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs><rect x="24" y="16" width="432" height="60" fill="none" stroke="var(--ink)" stroke-width="1"/><text x="40" y="41" font-size="15" font-weight="600" fill="var(--ink)">Request</text><text x="40" y="61" font-size="12" font-family="var(--mono)" fill="var(--ink-2)">repository, two commit SHAs, package</text><line x1="64" y1="76" x2="64" y2="102" stroke="var(--ink)" stroke-width="1" marker-end="url(#ar3)"/><rect x="24" y="104" width="432" height="60" fill="none" stroke="var(--ink)" stroke-width="1"/><text x="40" y="129" font-size="15" font-weight="600" fill="var(--ink)">Validate</text><text x="40" y="149" font-size="12" font-family="var(--mono)" fill="var(--ink-2)">SHA format, package path, body size, content type</text><line x1="64" y1="164" x2="64" y2="190" stroke="var(--ink)" stroke-width="1" marker-end="url(#ar3)"/><rect x="24" y="192" width="432" height="60" fill="none" stroke="var(--ink)" stroke-width="1"/><text x="40" y="217" font-size="15" font-weight="600" fill="var(--ink)">Allowlist</text><text x="40" y="237" font-size="12" font-family="var(--mono)" fill="var(--ink-2)">only approved repositories</text><line x1="64" y1="252" x2="64" y2="278" stroke="var(--ink)" stroke-width="1" marker-end="url(#ar3)"/><rect x="24" y="280" width="432" height="60" fill="none" stroke="var(--ink)" stroke-width="1"/><text x="40" y="305" font-size="15" font-weight="600" fill="var(--ink)">Fetch two commits</text><text x="40" y="325" font-size="12" font-family="var(--mono)" fill="var(--ink-2)">nothing else from the repository</text><line x1="64" y1="340" x2="64" y2="366" stroke="var(--ink)" stroke-width="1" marker-end="url(#ar3)"/><rect x="24" y="368" width="432" height="60" fill="none" stroke="var(--ink)" stroke-width="1"/><text x="40" y="393" font-size="15" font-weight="600" fill="var(--ink)">LRU cache</text><text x="40" y="413" font-size="12" font-family="var(--mono)" fill="var(--ink-2)">keyed by repository, commit, package</text><line x1="64" y1="428" x2="64" y2="454" stroke="var(--ink)" stroke-width="1" marker-end="url(#ar3)"/><rect x="24" y="456" width="432" height="60" fill="none" stroke="var(--ink)" stroke-width="1"/><text x="40" y="481" font-size="15" font-weight="600" fill="var(--ink)">wake</text><text x="40" y="501" font-size="12" font-family="var(--mono)" fill="var(--ink-2)">selected tests in the response</text></svg></figure></div>
+    <div class="note">A repeat request for the same commit is served from the cache.</div></div>
+
+  <div class="row cs-sec"><div class="lab">Decisions</div><div class="main"><h2>Decisions</h2><ol class="decisions"><li><span><b>Python&#x27;s standard library for HTTP.</b> No web framework to keep patched for a service this small.</span></li><li><span><b>Validate everything, allowlist repositories.</b> The service runs analysis on code it fetched from elsewhere.</span></li><li><span><b>Fetch only the two commits.</b> Less data, less time, less exposure.</span></li><li><span><b>A multi-stage, non-root Docker image.</b> A smaller image that doesn&#x27;t run as root.</span></li><li><span><b>End-to-end tests in CI against a temporary git repository.</b> Run on Python 3.12 and 3.13, then a smoke test of the built container.</span></li></ol></div></div>
+
+  <div class="row cs-sec"><div class="lab">Results</div><div class="main"><h2>Results</h2><div class="tbl-wrap"><table>
+    <thead><tr><th scope="col">Measure</th><th scope="col">Value</th><th scope="col">Note</th></tr></thead><tbody><tr><td>Tests selected on a real networkx bug fix</td><td class="num">4 of 9,248</td><td class="mono"></td></tr><tr><td>Repeat request, cached</td><td class="num">1.4 s</td><td class="mono">one request</td></tr><tr><td>First request, cold</td><td class="num">39 s</td><td class="mono">one request</td></tr></tbody></table></div></div>
+    <div class="note">Single requests, not a benchmark.</div></div>
+  <div class="row cs-sec"><div class="lab">Limits</div><div class="main"><h2>What it doesn't do</h2><ul class="limits"><li>Timings are single requests, not a load test.</li><li>Only allowlisted repositories.</li></ul></div>
+    <div class="note">Stated so you don't have to find them.</div></div>
+
+  <div class="row cs-sec"><div class="wide"><div class="next-prev"><a href="wake.html"><span class="mono">&larr; 002</span>wake</a><a href="turbofan-rul.html" style="text-align:right"><span class="mono">004 &rarr;</span>turbofan-rul</a></div></div></div>
+</main>
+<footer id="contact">
+  <div class="row">
+    <div class="lab">Contact</div>
+    <div class="main">
+      <div class="contact">
+        <span>diyanshu0802@gmail.com</span>
+        <a href="https://github.com/Diyanshu009">GitHub</a>
+        <a href="https://linkedin.com/in/diyanshu-goli">LinkedIn</a>
+        <a href="../resume.pdf">R&eacute;sum&eacute; (PDF)</a>
+      </div>
+    </div>
+    <div class="note">Arlington, Texas</div>
+  </div>
+  <div class="row colophon">
+    <div class="lab">Colophon</div>
+    <div class="main mono">Written by hand in HTML and CSS. Set in Inter Tight, Inter and IBM Plex Mono. No tracking. Updated December 2026.</div>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>

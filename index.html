@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Diyanshu Goli</title>
+<meta name="description" content="Diyanshu Goli: computer science student at UT Arlington building systems software, storage engines and program analysis.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}if(t==="dark")document.documentElement.setAttribute("data-theme","dark");document.addEventListener("DOMContentLoaded",function(){var b=document.getElementById("theme-switch");if(!b)return;var set=function(d){if(d)document.documentElement.setAttribute("data-theme","dark");else document.documentElement.removeAttribute("data-theme");b.setAttribute("aria-pressed",d?"true":"false");b.querySelector(".lbl").textContent=d?"Light":"Dark";try{localStorage.setItem("theme",d?"dark":"light")}catch(e){}};set(document.documentElement.getAttribute("data-theme")==="dark");b.addEventListener("click",function(){set(document.documentElement.getAttribute("data-theme")!=="dark")})})})();</script>
+</head>
+<body>
+<div class="columns" aria-hidden="true"><div><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+<div class="wrap">
+<header class="top"><a class="home-link" href="./">Diyanshu Goli</a><nav aria-label="Main"><a href="#work">Work</a><a href="#research">Research</a><a href="resume.pdf">Résumé</a><a href="#contact">Contact</a><button type="button" class="theme-switch" id="theme-switch" aria-pressed="false" aria-label="Dark mode"><span class="track"><span class="knob"></span></span><span class="lbl">Dark</span></button></nav></header>
+
+<main>
+  <div class="hero">
+    <div class="hero-l">
+      <p class="disc" aria-hidden="true">Systems<br>Software</p>
+      <ul class="chips" aria-label="Main tools"><li>C</li><li>Python</li><li>Storage engines</li><li>Program analysis</li></ul>
+      <figure class="hero-fig"><svg viewBox="0 0 720 232" role="img" aria-label="keel architecture: API, B+tree, buffer pool, file-system layer and disk, with a write-ahead log and a crash simulator that replaces the file-system layer in tests" font-family="var(--body)"><defs><marker id="ar9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs><rect x="8" y="24" width="120" height="52" fill="var(--paper)" stroke="var(--ink)" stroke-width="1"/><text x="20" y="46" font-size="14" font-weight="600" fill="var(--ink)">API</text><text x="20" y="64" font-size="11" font-family="var(--mono)" fill="var(--ink-2)">put · get</text><rect x="152" y="24" width="120" height="52" fill="var(--paper)" stroke="var(--ink)" stroke-width="1"/><text x="164" y="46" font-size="14" font-weight="600" fill="var(--ink)">B+tree</text><text x="164" y="64" font-size="11" font-family="var(--mono)" fill="var(--ink-2)">4 KiB pages</text><rect x="296" y="24" width="120" height="52" fill="var(--paper)" stroke="var(--ink)" stroke-width="1"/><text x="308" y="46" font-size="14" font-weight="600" fill="var(--ink)">Buffer pool</text><text x="308" y="64" font-size="11" font-family="var(--mono)" fill="var(--ink-2)">CLOCK</text><rect x="440" y="24" width="128" height="52" fill="var(--paper)" stroke="var(--ink)" stroke-width="1"/><text x="452" y="46" font-size="14" font-weight="600" fill="var(--ink)">FS layer</text><text x="452" y="64" font-size="11" font-family="var(--mono)" fill="var(--ink-2)">pluggable</text><rect x="584" y="24" width="128" height="52" fill="var(--paper)" stroke="var(--ink)" stroke-width="1"/><text x="596" y="46" font-size="14" font-weight="600" fill="var(--ink)">Disk</text><text x="596" y="64" font-size="11" font-family="var(--mono)" fill="var(--ink-2)">data + log</text><line x1="128" y1="50" x2="150" y2="50" stroke="var(--ink)" stroke-width="1" marker-end="url(#ar9)"/><line x1="272" y1="50" x2="294" y2="50" stroke="var(--ink)" stroke-width="1" marker-end="url(#ar9)"/><line x1="416" y1="50" x2="438" y2="50" stroke="var(--ink)" stroke-width="1" marker-end="url(#ar9)"/><line x1="568" y1="50" x2="582" y2="50" stroke="var(--ink)" stroke-width="1" marker-end="url(#ar9)"/><rect x="296" y="140" width="120" height="52" fill="var(--paper)" stroke="var(--ink)" stroke-width="1"/><text x="308" y="162" font-size="14" font-weight="600" fill="var(--ink)">WAL</text><text x="308" y="180" font-size="11" font-family="var(--mono)" fill="var(--ink-2)">CRC-32 / record</text><line x1="212" y1="76" x2="330" y2="138" stroke="var(--ink)" stroke-width="1" marker-end="url(#ar9)"/><path d="M416 166H504V78" fill="none" stroke="var(--ink)" stroke-width="1" marker-end="url(#ar9)"/><rect x="584" y="140" width="128" height="52" fill="var(--paper)" stroke="var(--ink)" stroke-width="1" stroke-dasharray="4 4"/><text x="596" y="162" font-size="14" font-weight="600" fill="var(--ink)">Crash sim</text><text x="596" y="180" font-size="11" font-family="var(--mono)" fill="var(--ink-2)">tests only</text><path d="M620 140V112H520V78" fill="none" stroke="var(--ink)" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#ar9)"/><text x="8" y="212" font-size="11" font-family="var(--mono)" fill="var(--ink-2)">400 seeded crash tests per build · half crash again during recovery</text></svg><figcaption class="mono caps">Fig. 01 &middot; keel, crash-safe storage engine</figcaption></figure>
+      <p class="aside mono caps"><span aria-hidden="true">&rarr;</span><span>Based in Arlington, Texas<br>Computer science at UT Arlington<br>Storage, testing and reliability</span></p>
+    </div>
+    <div class="hero-r">
+      <span class="badge"><i aria-hidden="true"></i>Open to Summer 2027 internships</span>
+      <p class="mono">01/<br>U.S. citizen &middot; graduating May 2028</p>
+      <p class="mono tagline">I build systems software,<br>then test whether it holds up.</p>
+      <h1 class="hero-name">Diyanshu<br>Goli</h1>
+      <p class="mono">Portfolio 2026</p>
+      <a class="pill" href="#work">Selected work <span aria-hidden="true">&searr;</span></a>
+    </div>
+  </div>
+  <p class="mono caps byline">Design &amp; code by Diyanshu</p>
+
+  <section id="work" aria-labelledby="work-h">
+    <hr class="rule">
+    <div class="row sec-head"><div class="lab">Selected work</div><h2 class="main sec-title" id="work-h">Five projects, one number each</h2><div class="note">Click a project for the full case study</div></div>
+    <ul class="index">
+    <li><a class="entry" href="work/keel.html">
+      <span class="no">001</span>
+      <span class="t"><h3>keel</h3><p>A crash-resilient key-value storage engine in C, tested against simulated power loss.</p></span>
+      <span class="m">400 crash tests / build</span>
+    </a></li>
+    <li><a class="entry" href="work/wake.html">
+      <span class="no">002</span>
+      <span class="t"><h3>wake</h3><p>Static test selection for Python: find the tests a change can reach without running them.</p></span>
+      <span class="m">26.9% vs 98.7% selected</span>
+    </a></li>
+    <li><a class="entry" href="work/wake-service.html">
+      <span class="no">003</span>
+      <span class="t"><h3>wake-service</h3><p>wake as an HTTP API on Google Cloud Run.</p></span>
+      <span class="m">1.4 s cached vs 39 s cold</span>
+    </a></li>
+    <li><a class="entry" href="work/turbofan-rul.html">
+      <span class="no">004</span>
+      <span class="t"><h3>turbofan-rul</h3><p>Remaining-life prediction for jet engines, built to avoid look-ahead leakage.</p></span>
+      <span class="m">RMSE 12.87 vs 43.07</span>
+    </a></li>
+    <li><a class="entry" href="work/odyssey.html">
+      <span class="no">005</span>
+      <span class="t"><h3>Odyssey</h3><p>Hardware for a solar-tracking ESP32 robot, built at HackUTA 2026.</p></span>
+      <span class="m">5 sensors · I2C</span>
+    </a></li>
+    </ul>
+  </section>
+
+  <section id="research" aria-labelledby="res-h">
+    <hr class="rule">
+    <div class="row sec-head"><div class="lab">Research</div><h2 class="main sec-title" id="res-h">Automated program repair</h2><div class="note">Independent &middot; in progress</div></div>
+    <div class="row">
+      <div class="main prose">
+        <p>How do you check that an automated bug fix is correct when the original failing data can't be shared? I built an OS-level sandbox for running untrusted code and an evaluation harness covering 5 simulated applications and 27 injected failure types, with fixed held-out splits.</p>
+        <p>I use mutation testing to measure whether the checker separates correct fixes from plausible but wrong ones, and I record negative results alongside positive ones.</p>
+      </div>
+      <div class="note">Self-directed, not affiliated with a lab. Code is private while the work is in progress.</div>
+    </div>
+  </section>
+
+  <section id="experience" aria-labelledby="exp-h">
+    <hr class="rule">
+    <div class="row sec-head"><div class="lab">Experience</div><h2 class="main sec-title" id="exp-h">Work and coursework</h2></div>
+    <div class="row">
+      <ul class="main plain">
+        <li><strong>Software Development Intern, Cyber Nest Realty</strong>, Hyderabad<br>Tracked construction milestones for 40 villas in SQL, forecast completion dates in Python from 5 years of history, and built the project website, <a href="https://orangecountyhyd.in">orangecountyhyd.in</a>, which I still maintain.</li>
+        <li><strong>Operating Systems</strong>, CSE 3320<br>A simulated file system in C on a virtual disk with 256-byte blocks, a shell utility in C, and an encrypted client/server file store in Python.</li>
+        <li><strong>Software Engineering</strong>, CSE 3310<br>An Android health-monitoring app on a team of four: authentication and medication-conflict alerts by email, SMS and phone call.</li>
+        <li><strong>Database Systems</strong>, CSE 3330<br>ER/EER design for an online store; the SQL schema is in progress.</li>
+      </ul>
+      <div class="note">Feb 2023 &ndash; Mar 2024 for the internship. Course projects are in <a href="https://github.com/Diyanshu009/operating-systems-projects">operating-systems-projects</a>.</div>
+    </div>
+  </section>
+</main>
+<footer id="contact">
+  <div class="row">
+    <div class="lab">Contact</div>
+    <div class="main">
+      <div class="contact">
+        <span>diyanshu0802@gmail.com</span>
+        <a href="https://github.com/Diyanshu009">GitHub</a>
+        <a href="https://linkedin.com/in/diyanshu-goli">LinkedIn</a>
+        <a href="resume.pdf">R&eacute;sum&eacute; (PDF)</a>
+      </div>
+    </div>
+    <div class="note">Arlington, Texas</div>
+  </div>
+  <div class="row colophon">
+    <div class="lab">Colophon</div>
+    <div class="main mono">Written by hand in HTML and CSS. Set in Inter Tight, Inter and IBM Plex Mono. No tracking. Updated December 2026.</div>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>

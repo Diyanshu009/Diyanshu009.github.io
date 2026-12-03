@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Odyssey · Diyanshu Goli</title>
+<meta name="description" content="A cardboard solar-tracking robot built by a team of four at HackUTA 2026. I built all of the hardware.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+<script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}if(t==="dark")document.documentElement.setAttribute("data-theme","dark");document.addEventListener("DOMContentLoaded",function(){var b=document.getElementById("theme-switch");if(!b)return;var set=function(d){if(d)document.documentElement.setAttribute("data-theme","dark");else document.documentElement.removeAttribute("data-theme");b.setAttribute("aria-pressed",d?"true":"false");b.querySelector(".lbl").textContent=d?"Light":"Dark";try{localStorage.setItem("theme",d?"dark":"light")}catch(e){}};set(document.documentElement.getAttribute("data-theme")==="dark");b.addEventListener("click",function(){set(document.documentElement.getAttribute("data-theme")!=="dark")})})})();</script>
+</head>
+<body>
+<div class="columns" aria-hidden="true"><div><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+<div class="wrap">
+<header class="top"><a class="home-link" href="../">Diyanshu Goli</a><nav aria-label="Main"><a href="../#work" aria-current="page">Work</a><a href="../#research">Research</a><a href="../resume.pdf">Résumé</a><a href="../#contact">Contact</a><button type="button" class="theme-switch" id="theme-switch" aria-pressed="false" aria-label="Dark mode"><span class="track"><span class="knob"></span></span><span class="lbl">Dark</span></button></nav></header>
+
+<main>
+  <div class="row"><div class="wide">
+    <p class="cs-no">005 &middot; Selected work</p>
+    <h1 class="cs-title">Odyssey</h1>
+    <p class="cs-lede">A cardboard solar-tracking robot built by a team of four at HackUTA 2026. I built all of the hardware.</p>
+    <div class="strip"><span class="mono caps">ESP32</span><span class="mono caps">I2C</span><span class="mono caps">HackUTA 2026</span><span class="mono caps">team of 4</span></div>
+  </div></div>
+
+  <div class="row cs-sec"><div class="lab">Problem</div><div class="main prose"><h2>The problem</h2><p>The robot turns its solar panel toward the light and reacts to people nearby. That needs a servo, distance and motion sensing, and a measure of panel power, all on one 3.3 V board.</p><p>My part was the hardware: wiring, power and calibration. Teammates wrote the firmware and software.</p></div></div>
+
+  <div class="row cs-sec"><div class="lab">Architecture</div><div class="main"><h2>Architecture</h2>
+    <figure class="figure"><svg viewBox="0 0 560 376" role="img" aria-label="Odyssey wiring: an ESP32 connected to a servo, an ultrasonic sensor, a gyroscope and a power sensor over I2C, and a neck potentiometer" font-family="var(--body)"><defs><marker id="ar5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs><rect x="24" y="148" width="168" height="80" fill="none" stroke="var(--ink)" stroke-width="1"/><text x="38" y="172" font-size="15" font-weight="600" fill="var(--ink)">ESP32</text><text x="38" y="191" font-size="12" font-family="var(--mono)" fill="var(--ink-2)">3.3 V logic</text><rect x="272" y="16" width="264" height="56" fill="none" stroke="var(--ink)" stroke-width="1"/><text x="286" y="40" font-size="15" font-weight="600" fill="var(--ink)">Servo</text><text x="286" y="59" font-size="12" font-family="var(--mono)" fill="var(--ink-2)">own 5 V supply + bulk capacitor</text><path d="M192 188H232V44H270" fill="none" stroke="var(--ink)" stroke-width="1"/><rect x="272" y="88" width="264" height="56" fill="none" stroke="var(--ink)" stroke-width="1"/><text x="286" y="112" font-size="15" font-weight="600" fill="var(--ink)">HC-SR04 ultrasonic</text><text x="286" y="131" font-size="12" font-family="var(--mono)" fill="var(--ink-2)">echo divided 5 V → 3.3 V</text><path d="M192 188H232V116H270" fill="none" stroke="var(--ink)" stroke-width="1"/><rect x="272" y="160" width="264" height="56" fill="none" stroke="var(--ink)" stroke-width="1"/><text x="286" y="184" font-size="15" font-weight="600" fill="var(--ink)">L3GD20H gyroscope</text><text x="286" y="203" font-size="12" font-family="var(--mono)" fill="var(--ink-2)">I2C</text><path d="M192 188H232V188H270" fill="none" stroke="var(--ink)" stroke-width="1"/><rect x="272" y="232" width="264" height="56" fill="none" stroke="var(--ink)" stroke-width="1"/><text x="286" y="256" font-size="15" font-weight="600" fill="var(--ink)">INA219 panel power sensor</text><text x="286" y="275" font-size="12" font-family="var(--mono)" fill="var(--ink-2)">I2C</text><path d="M192 188H232V260H270" fill="none" stroke="var(--ink)" stroke-width="1"/><rect x="272" y="304" width="264" height="56" fill="none" stroke="var(--ink)" stroke-width="1"/><text x="286" y="328" font-size="15" font-weight="600" fill="var(--ink)">Neck potentiometer</text><text x="286" y="347" font-size="12" font-family="var(--mono)" fill="var(--ink-2)">analog input</text><path d="M192 188H232V332H270" fill="none" stroke="var(--ink)" stroke-width="1"/><text x="24" y="252" font-size="12" font-family="var(--mono)" fill="var(--ink-2)">I2C: SDA 21 / SCL 22</text></svg></figure></div>
+    <div class="note">Servo current surges were resetting the board, so the servo got its own supply.</div></div>
+
+  <div class="row cs-sec"><div class="lab">Decisions</div><div class="main"><h2>Decisions</h2><ol class="decisions"><li><span><b>A separate 5 V supply for the servo, with a bulk capacitor.</b> Motor surges were resetting the ESP32.</span></li><li><span><b>A voltage divider on the ultrasonic sensor&#x27;s echo line.</b> Its 5 V output would otherwise drive a 3.3 V input.</span></li><li><span><b>The gyroscope and power sensor on one I2C bus.</b> Two devices, two wires.</span></li><li><span><b>Calibrated servo and neck positions.</b> The firmware works in head angles, not raw servo values.</span></li></ol></div></div>
+
+  <div class="row cs-sec"><div class="lab">Limits</div><div class="main"><h2>What it doesn't do</h2><ul class="limits"><li>Hackathon hardware: cardboard body, no measured results.</li><li>Firmware and software by teammates.</li></ul></div>
+    <div class="note">Stated so you don't have to find them.</div></div>
+
+  <div class="row cs-sec"><div class="wide"><div class="next-prev"><a href="turbofan-rul.html"><span class="mono">&larr; 004</span>turbofan-rul</a><a href="../#work" style="text-align:right"><span class="mono">Index &rarr;</span>All work</a></div></div></div>
+</main>
+<footer id="contact">
+  <div class="row">
+    <div class="lab">Contact</div>
+    <div class="main">
+      <div class="contact">
+        <span>diyanshu0802@gmail.com</span>
+        <a href="https://github.com/Diyanshu009">GitHub</a>
+        <a href="https://linkedin.com/in/diyanshu-goli">LinkedIn</a>
+        <a href="../resume.pdf">R&eacute;sum&eacute; (PDF)</a>
+      </div>
+    </div>
+    <div class="note">Arlington, Texas</div>
+  </div>
+  <div class="row colophon">
+    <div class="lab">Colophon</div>
+    <div class="main mono">Written by hand in HTML and CSS. Set in Inter Tight, Inter and IBM Plex Mono. No tracking. Updated December 2026.</div>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>
